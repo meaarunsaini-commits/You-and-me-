@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:cursive;
+    background: linear-gradient(to bottom,#ffe6f0,#ffb6c1);
+    color:#4a0033;
+    text-align:center;
+    overflow-x:hidden;
+    position:relative;
+}
+.section{
+    padding:60px 20px;
+    min-height:100vh;
+    position:relative;
+}
+h1,h2{font-size:32px;}
+.small{font-size:16px;}
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+.yes{
+    background:pink;
+    color:#800040;
+    animation:pulse 2s infinite;
+    box-shadow:0 0 15px pink;
+}
+.no{
+    background:#eee;
+    color:#444;
+    transform:scale(0.9);
+}
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+.typing{
+    font-size:22px;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:2px solid;
+    width:0;
+    animation:typing 4s steps(40,end) forwards;
+    margin:20px auto;
+}
+@keyframes typing{to{width:100%}}
+.box{
+    border:3px solid pink;
+    padding:20px;
+    border-radius:20px;
+    margin:20px auto;
+    max-width:600px;
+    box-shadow:0 0 20px pink;
+    color:#800040;
+    font-size:20px;
+    background:rgba(255,182,193,0.1);
+}
+.gift{
+    font-size:50px;
+    cursor:pointer;
+    animation:shake 1.5s infinite;
+}
+@keyframes shake{
+    0%{transform:rotate(0)}
+    25%{transform:rotate(5deg)}
+    50%{transform:rotate(-5deg)}
+    75%{transform:rotate(5deg)}
+    100%{transform:rotate(0)}
+}
+.heart{font-size:50px; animation:beat 1s infinite;}
+@keyframes beat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+    100%{transform:scale(1)}
+}
+.dark{
+    background:black;
+    color:pink;
+}
+.emoji{font-size:30px; margin:2px;}
+.nextBtn{
+    display:none;
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:20px;
+    border-radius:30px;
+    cursor:pointer;
+    background:#ff69b4;
+    color:white;
+    box-shadow:0 0 10px pink;
+}
+/* Falling hearts, leaves, rose petals */
+.fall{
+    position:absolute;
+    top:-50px;
+    font-size:25px;
+    animation:falling linear infinite;
+}
+@keyframes falling{
+    0%{top:-50px; opacity:1;}
+    100%{top:110%; opacity:0;}
+}
+/* Glowing lights */
+.light{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.7);
+    width:20px;
+    height:20px;
+    animation:glow 3s infinite;
+}
+@keyframes glow{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.5);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: 7-DAY VALENTINE -->
+<div id="page1" class="section">
+<h1>Will you be my valentine tonight? 💖</h1>
+<p class="small">From your loving Janu 💕</p>
+<div id="sevenDays">
+  <p>Choose a day 💝:</p>
+  <button class="yes" onclick="dayClick(1)">7 Feb</button>
+  <button class="yes" onclick="dayClick(2)">8 Feb</button>
+  <button class="yes" onclick="dayClick(3)">9 Feb</button>
+  <button class="yes" onclick="dayClick(4)">10 Feb</button>
+  <button class="yes" onclick="dayClick(5)">11 Feb</button>
+  <button class="yes" onclick="dayClick(6)">12 Feb</button>
+  <button class="yes" onclick="dayClick(7)">13 Feb</button>
+  <button class="yes" onclick="dayClick(8)">14 Feb</button>
+</div>
+<p id="dayMessage" style="margin-top:20px;font-size:22px;"></p>
+<button id="nextFrom7Days" class="nextBtn" onclick="showPage2()">Next ➜ 💖</button>
+</div>
+
+<!-- PAGE 2-6: SURPRISE GIFT PAGES -->
+<div id="page2" class="section" style="display:none;">
+<h2>First Surprise Gift 🎁💖</h2>
+<div class="gift" onclick="showGiftText('gift1')">🎁</div>
+<p id="gift1Text" class="box"></p>
+<button class="nextBtn" id="next2" onclick="showPage3()">Next ➜ 💖</button>
+</div>
+
+<div id="page3" class="section" style="display:none;">
+<h2>Second Surprise Gift 🎁💗</h2>
+<div class="gift" onclick="showGiftText('gift2')">🎁</div>
+<p id="gift2Text" class="box"></p>
+<button class="nextBtn" id="next3" onclick="showPage4()">Next ➜ 💖</button>
+</div>
+
+<div id="page4" class="section" style="display:none;">
+<h2>Third Surprise Gift 🎁💞</h2>
+<div class="gift" onclick="showGiftText('gift3')">🎁</div>
+<p id="gift3Text" class="box"></p>
+<button class="nextBtn" id="next4" onclick="showPage5()">Next ➜ 💖</button>
+</div>
+
+<div id="page5" class="section" style="display:none;">
+<h2>Fourth Surprise Gift 🎁💝</h2>
+<div class="gift" onclick="showGiftText('gift4')">🎁</div>
+<p id="gift4Text" class="box"></p>
+<button class="nextBtn" id="next5" onclick="showPage6()">Next ➜ 💖</button>
+</div>
+
+<div id="page6" class="section" style="display:none;">
+<h2>Fifth Surprise Gift 🎁💓</h2>
+<div class="gift" onclick="showGiftText('gift5')">🎁</div>
+<p id="gift5Text" class="box"></p>
+<button class="nextBtn" id="next6" onclick="showPage7()">Next ➜ 💖</button>
+</div>
+
+<!-- PAGE 7: FINAL PAGE -->
+<div id="page7" class="section" style="display:none;">
+<h1>❤️💖💗 I LOVE YOU FOREVER 💗💖❤️</h1>
+<div class="heart">❤️💖💗</div>
+<p style="font-size:24px;">Happy Valentine’s Day, meri Jan 💝💓</p>
+</div>
+
+<script>
+// ---------- 7-Day Valentine ----------
+let dayMessages = [
+  "Aaj to Rose Day hai na 🌹💖",
+  "Prapose Day 💕💓💗",
+  "Chocolate Day 🍫💖💝",
+  "Teddy Day 🧸💗💖",
+  "Promise Day 🤝💞💓",
+  "Hug Day 🤗💗💖",
+  "Kiss Day 💋💖💕",
+  "Valentine 💖❤️💗"
+];
+
+function dayClick(day){
+    document.getElementById("dayMessage").innerHTML = dayMessages[day-1];
+    document.getElementById("nextFrom7Days").style.display="inline-block";
+}
+
+// ---------- Page navigation ----------
+function showPage2(){document.getElementById("page1").style.display="none";document.getElementById("page2").style.display="block";}
+function showPage3(){document.getElementById("page2").style.display="none";document.getElementById("page3").style.display="block";}
+function showPage4(){document.getElementById("page3").style.display="none";document.getElementById("page4").style.display="block";}
+function showPage5(){document.getElementById("page4").style.display="none";document.getElementById("page5").style.display="block";}
+function showPage6(){document.getElementById("page5").style.display="none";document.getElementById("page6").style.display="block";}
+function showPage7(){document.getElementById("page6").style.display="none";document.getElementById("page7").style.display="block";}
+
+// ---------- Gift text & heart animation ----------
+function showGiftText(giftId){
+    let giftTextArr = {
+        gift1:"Chehra kamal hai,<br>Bat gajal hai,<br>Khushbu jaisi tu chanchal hai,<br>Tera badan hai sangemarmar,<br>Tu ek jinda tajmahal hai 💖💗",
+        gift2:"I love you in every universe 💞💖💓",
+        gift3:"Gulab jaisi ho gulab lagti ho<br>Halka sa muskura do to lajawab lagti ho 💝💗",
+        gift4:"Wo mangne se mile to<br>Koi meri arzi lga do<br>Mai use pasand krta hun koi<br>Jake use ye bta do<br>Subah jagu to use dekhu<br>Koi jake mere kamre me uski tasweer lga do 💗💖",
+        gift5:"I want you forever in y life 💖💓💗"
+    };
+
+    let target = document.getElementById(giftId + "Text");
+    target.innerHTML = "";
+
+    // Falling hearts, leaves, petals
+    for(let i=0;i<20;i++){
+        let span = document.createElement("div");
+        span.className="fall";
+        span.style.left=Math.random()*90+"%";
+        span.style.fontSize=(20+Math.random()*25)+"px";
+        span.style.animationDuration=(3+Math.random()*4)+"s";
+        span.innerText = Math.random()>0.4?"❤️":Math.random()>0.5?"🍃":"🌹";
+        document.body.appendChild(span);
+        setTimeout(()=>{document.body.removeChild(span)},7000);
+    }
+
+    // Random floating lights
+    for(let i=0;i<10;i++){
+        let l = document.createElement("div");
+        l.className="light";
+        l.style.left=Math.random()*90+"%";
+        l.style.top=Math.random()*80+"%";
+        l.style.width=5+Math.random()*15+"px";
+        l.style.height=5+Math.random()*15+"px";
+        document.body.appendChild(l);
+        setTimeout(()=>{document.body.removeChild(l)},5000);
+    }
+
+    // Slow typing
+    let text = giftTextArr[giftId];
+    let index=0;
+    function typing(){
+        if(index<text.length){
+            target.innerHTML += text[index];
+            index++;
+            setTimeout(typing,50);
+        }
+    }
+    typing();
+
+    document.querySelector("#next"+giftId.charAt(giftId.length-1)).style.display="inline-block";
+}
+</script>
+</body>
+</html>
